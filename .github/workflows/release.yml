@@ -20,7 +20,7 @@ permissions:
 jobs:
   publish:
     if: ${{ inputs.confirm == 'publish' }}
-    runs-on: windows-latest
+    runs-on: ${{ vars.USE_SERVER2025 == 'true' && (!github.event.pull_request || github.event.pull_request.head.repo.full_name == github.repository) && fromJSON('["self-hosted","Windows","server2025"]') || 'windows-latest' }}
     steps:
       - uses: actions/checkout@v4
         with:
